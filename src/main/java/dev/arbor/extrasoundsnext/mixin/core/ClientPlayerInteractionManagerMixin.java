@@ -51,7 +51,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
             return;
         }
 
-        Slot slot = (slotIndex >= 0) ? screenHandler.slots.get(slotIndex) : null;
+        Slot slot = (slotIndex >= 0 && slotIndex < screenHandler.slots.size()) ? screenHandler.slots.get(slotIndex) : null;
         SoundManager.handleInventorySlot(player, slot, slotIndex, screenHandler.getCarried(), actionType, button);
     }
 
